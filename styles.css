@@ -1,416 +1,305 @@
+/* TLC Construction - site styles (tidied Dec 2026) */
+@import url('https://fonts.googleapis.com/css?family=Oswald:500&display=swap');
 
-/* Reset and Base Styles */
-@import url('https://fonts.googleapis.com/css?family=Oswald');
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --slate: #393E46;
+    --ink: #2b2f35;
+    --teal: #00ADB5;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --line: #e3e6ea;
+    --muted: #6b7280;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.06);
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background-color: #f4f4f4;
+    color: var(--ink);
+    background: var(--bg);
 }
 
-/* Navigation Styles */
+h1, h2 { font-family: Oswald, Helvetica, Arial, sans-serif; font-weight: 500; letter-spacing: 0.02em; }
+
+/* ---------- Navigation ---------- */
 .main-nav {
-    width: 100%;
-    background-color: #333;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--slate);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
-
 .nav-list {
-    list-style-type: none;
-    overflow: hidden;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
 }
-
-.nav-list li {
-    float: left;
-}
-
 .nav-list li a {
     display: block;
-    color: white;
-    text-align: center;
-    padding: 14px 16px;
+    color: #fff;
     text-decoration: none;
+    padding: 14px 18px;
+    font-size: 15px;
+    border-bottom: 3px solid transparent;
+    transition: border-color .2s, background .2s;
 }
+.nav-list li a:hover { border-bottom-color: var(--teal); background: rgba(255, 255, 255, 0.06); }
 
-.nav-list li a:hover {
-    background-color: #ddd;
-    color: black;
-}
-
-/* Header Image */
+/* ---------- Hero ---------- */
 .header-image {
+    position: relative;
     width: 100%;
-    height: 300px;
+    height: 340px;
     background-size: cover;
     background-position: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
 }
-
-/* Content Wrapper */
-.content-wrapper {
-    padding: 20px;
+.header-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
 }
-
-/* Site Header */
-.site-header h1 {
-    margin-bottom: 20px;
+.hero-text {
+    position: relative;
+    z-index: 1;
     text-align: center;
-    font-family: Oswald, Helvetica, Arial, sans-serif;;
+    color: #fff;
+    padding: 0 20px 36px;
 }
-
-/* Container for Sections */
-.container {
-    width: 90%;
-    margin: auto;
-    overflow: hidden;
+.hero-text h1 { font-size: 42px; line-height: 1.15; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
+.hero-text p { margin-top: 6px; font-size: 17px; opacity: 0.92; }
+.btn {
+    display: inline-block;
+    margin-top: 16px;
+    background: var(--teal);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 11px 26px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: filter .2s, transform .2s;
 }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-/* Section Card Styling */
+/* ---------- Layout ---------- */
+.content-wrapper { padding: 32px 20px 12px; }
+.container, .content-wrapper > section { max-width: 1200px; margin-left: auto; margin-right: auto; }
+.site-header h1 { text-align: center; margin-bottom: 24px; }
+
 .section-card {
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
-    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    margin-bottom: 28px;
+}
+section h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 24px;
+    color: var(--slate);
+}
+section h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--teal);
+    margin: 10px auto 0;
+    border-radius: 2px;
 }
 
-/* Gallery Grid */
+/* ---------- What we do ---------- */
+.what-we-do-content { display: flex; align-items: center; gap: 40px; }
+.what-we-do-logo { flex-shrink: 0; width: 150px; height: auto; border-radius: 8px; }
+.what-we-do-content > div { flex-grow: 1; }
+.what-we-do-content ul { list-style: none; columns: 2; column-gap: 32px; margin-bottom: 16px; }
+.what-we-do-content li { padding: 5px 0 5px 22px; position: relative; break-inside: avoid; }
+.what-we-do-content li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 13px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+}
+.what-we-do-content p { font-weight: bold; color: var(--slate); margin: 8px 0 4px; }
+
+/* ---------- Gallery grid (homepage tiles and gallery pages) ---------- */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 20px;
 }
-
 .gallery-item {
-    border: 1px solid #ddd;
-    padding: 15px;
-    text-align: center;
-    background: #fff;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
 }
-
+.gallery-item:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12); }
+.gallery-item a { display: block; color: inherit; text-decoration: none; }
 .gallery-item img {
+    display: block;
     width: 100%;
-    height: auto;
-    margin-bottom: 8px;
-    border-radius: 4px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #e9ecef;
 }
-
 .gallery-item p {
+    padding: 12px 14px;
     font-weight: bold;
-    color: #333;
-}
-
-/* Footer Styles */
-.footer-container {
-    background-color: #333;
-    color: white;
     text-align: center;
-    padding: 10px 0;
+    color: var(--slate);
+    font-size: 15px;
+    line-height: 1.35;
 }
 
-@media screen and (max-width: 768px) {
-    .nav-list li {
-        float: none;.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* creates 4 columns */
-    grid-gap: 20px; /* space between items */
-    margin-bottom: 20px;
+/* Gallery pages: photo-only tiles, tighter grid */
+.photo-page .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.photo-page .gallery-item { border: none; border-radius: 8px; }
+.photo-page .gallery-item img { cursor: zoom-in; transition: transform .4s ease; }
+.photo-page .gallery-item:hover img { transform: scale(1.04); }
+.gallery-head { text-align: center; margin-bottom: 20px; }
+.gallery-head h2 { margin-bottom: 6px; }
+.gallery-count { color: var(--muted); font-size: 14px; }
+.back-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--slate);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
 }
+.back-link:hover { color: var(--teal); }
 
-@media screen and (max-width: 1200px) {
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr); /* switches to 2 columns */
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .gallery-grid {
-        grid-template-columns: 1fr; /* switches to 1 column */
-    }
-}
-/* ... [Previous CSS] ... */
-
-/* Section Headings */
-section h2 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* What We Do Section */
-.what-we-do-content {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-}
-
-.what-we-do-logo {
-    flex-shrink: 0;
-    width: 150px; /* Adjust size as needed */
-    height: auto;
-}
-
-.what-we-do-content > div {
-    flex-grow: 1;
-}
-
-/* ... [Continue with other styles] ... */
-
-/* Media Queries for responsive adjustments */
-@media screen and (max-width: 768px) {
-    .what-we-do-content {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .what-we-do-logo {
-        margin-bottom: 20px;
-    }
-
-    .what-we-do-content > div {
-        text-align: center;
-    }
-}
-
-/* ... [Additional responsive styles] ... */
-
-        width: 100%;
-    }
-
-    .nav-list li a {
-        text-align: left;
-    }
-
-    .header-image {
-        height: 200px;
-    }
-}.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* creates 4 columns */
-    grid-gap: 20px; /* space between items */
-    margin-bottom: 20px;
-}
-
-@media screen and (max-width: 1200px) {
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr); /* switches to 2 columns */
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .gallery-grid {
-        grid-template-columns: 1fr; /* switches to 1 column */
-    }
-}
-/* ... [Previous CSS] ... */
-
-/* Section Headings */
-section h2 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* What We Do Section */
-.what-we-do-content {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-}
-
-.what-we-do-logo {
-    flex-shrink: 0;
-    width: 150px; /* Adjust size as needed */
-    height: auto;
-}
-
-.what-we-do-content > div {
-    flex-grow: 1;
-}
-
-/* ... [Continue with other styles] ... */
-
-/* Media Queries for responsive adjustments */
-@media screen and (max-width: 768px) {
-    .what-we-do-content {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .what-we-do-logo {
-        margin-bottom: 20px;
-    }
-
-    .what-we-do-content > div {
-        text-align: center;
-    }
-}
-
-/* ... [Additional responsive styles] ... */
-/* What We Do Section with Vertical Centering */
-.what-we-do-content {
-    display: flex;
-    align-items: center;
-    /* Aligns items vertically in the center */
-    gap: 20px;
-}
-
-.what-we-do-logo {
-    flex-shrink: 0;
-    width: 150px;
-    /* Adjust size as needed */
-    height: auto;
-}
-
-.what-we-do-content>div {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-/* ... [Other styles and media queries remain the same] ... */
-/* What We Do Section with Increased Gap */
-.what-we-do-content {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    /* Increased gap for more space */
-}
-
-.what-we-do-logo {
-    flex-shrink: 0;
-    width: 150px;
-    /* Adjust size as needed */
-    height: auto;
-    margin-right: 20px;
-    /* Added right margin for additional spacing */
-}
-
-.what-we-do-content>div {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-/* ... [Other styles] ... */
-
-.contact-us form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.contact-us label {
-    display: none;
-    /* Hide labels for a cleaner look, but keep them for accessibility */
-}
-
+/* ---------- Contact ---------- */
+.contact-us form { display: flex; flex-direction: column; gap: 12px; max-width: 640px; margin: 0 auto 8px; }
+.contact-us label { display: none; }
 .contact-us input[type=email],
 .contact-us input[type=text],
 .contact-us textarea {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 10px;
-    /* Space between fields */
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    padding: 12px 14px;
+    border: 1px solid #d5d9de;
+    border-radius: 8px;
+    font: inherit;
+    background: #fafbfc;
+    transition: border-color .2s, box-shadow .2s;
 }
-
+.contact-us textarea { min-height: 130px; resize: vertical; }
+.contact-us input:focus, .contact-us textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0, 173, 181, 0.18);
+    background: #fff;
+}
 .contact-us button[type=submit] {
-    padding: 10px 20px;
-    background-color: #333;
-    color: white;
+    align-self: center;
+    padding: 12px 34px;
+    background: var(--teal);
+    color: #fff;
     border: none;
-    border-radius: 4px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 15px;
     cursor: pointer;
 }
+.contact-us button[type=submit]:hover { filter: brightness(1.08); }
+.contact-us button[disabled] { opacity: .6; cursor: default; }
+#successMessage, #errorMessage { text-align: center; font-weight: bold; }
+#successMessage { color: #15803d; }
+#errorMessage { color: #b91c1c; }
 
-.contact-us button[type=submit]:hover {
-    background-color: #555;
+/* ---------- Footer ---------- */
+.footer-container {
+    background: var(--slate);
+    color: #d7dbe0;
+    text-align: center;
+    padding: 18px 20px;
+    font-size: 14px;
+    margin-top: 8px;
 }
+.footer-container:empty { padding: 10px; }
 
-#successMessage {
-    color: green;
-    font-weight: bold;
-}
-h1 {
-    font-family: Oswald, Helvetica, Arial, sans-serif;
-}
-
-.fencing-page .gallery-grid {
-    display: grid;
-    grid-gap: 10px;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    grid-auto-rows: minmax(150px, auto);
-    /* Adjust 150px as needed */
-}
-
-.fencing-page .gallery-item {
-    width: 100%;
-    overflow: hidden;
-}
-
-.fencing-page .gallery-item img {
-    width: 100%;
-    height: auto;
-    display: block;
-    transition: transform 0.5s ease;
-}
-
-.fencing-page .gallery-item img:hover {
-    transform: scale(1.1);
-}
+/* ---------- Lightbox ---------- */
 .lightbox {
     display: none;
-    /* Hidden by default */
     position: fixed;
-    /* Stay in place */
-    z-index: 1;
-    /* Sit on top */
-    padding-top: 100px;
-    /* Location of the box */
-    left: 0;
-    top: 0;
-    width: 100%;
-    /* Full width */
-    height: 100%;
-    /* Full height */
-    overflow: auto;
-    /* Enable scroll if needed */
-    background-color: rgb(0, 0, 0);
-    /* Fallback color */
-    background-color: rgba(0, 0, 0, 0.9);
-    /* Black w/ opacity */
+    inset: 0;
+    z-index: 100;
+    background: rgba(10, 12, 15, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
 }
-
+.lightbox.open { display: flex; }
 .lightbox-content {
-    margin: auto;
-    display: block;
-    width: 80%;
-    max-width: 700px;
+    max-width: 92vw;
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
-
-.close {
+.lightbox .close, .lb-nav {
     position: absolute;
-    top: 25px;
-    right: 35px;
-    color: #f1f1f1;
-    font-size: 40px;
-    font-weight: bold;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 28px;
+    line-height: 46px;
+    text-align: center;
     cursor: pointer;
+    user-select: none;
 }
+.lightbox .close { top: 16px; right: 16px; }
+.lb-nav { top: 50%; transform: translateY(-50%); }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+.lightbox .close:hover, .lb-nav:hover { background: rgba(255, 255, 255, 0.25); }
+.lb-counter { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #cfd4da; font-size: 14px; }
 
-.close:hover,
-.close:focus {
-    color: #bbb;
-    text-decoration: none;
-    cursor: pointer;
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .what-we-do-content ul { columns: 1; }
 }
-/* ... [Other styles and media queries remain the same] ... */
+@media (max-width: 768px) {
+    .header-image { height: 240px; }
+    .hero-text h1 { font-size: 30px; }
+    .hero-text p { font-size: 15px; }
+    .content-wrapper { padding: 20px 12px 6px; }
+    .section-card { padding: 22px 16px; margin-bottom: 20px; }
+    section h2 { font-size: 25px; }
+    .nav-list li a { padding: 12px 12px; font-size: 14px; }
+    .what-we-do-content { flex-direction: column; gap: 16px; }
+    .what-we-do-logo { width: 110px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .gallery-item p { padding: 9px 8px; font-size: 13.5px; }
+    .photo-page .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .lb-nav { width: 40px; height: 40px; line-height: 40px; font-size: 24px; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+}
