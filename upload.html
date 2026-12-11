@@ -266,14 +266,22 @@
   function loadImage(file) {
     return new Promise(function (res, rej) { var img = new Image(); img.onload = function () { res(img); }; img.onerror = function () { rej(new Error("Couldn't read one of the photos.")); }; img.src = URL.createObjectURL(file); });
   }
-  async function resizeToJpegB64(file) {
-    var img = await loadImage(file);
-    var MAX = 1800, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, MAX / Math.max(w, h));
+  // Draw the photo no bigger than MAX pixels on its longest side and return it as a JPEG (base64)
+  async function jpegAt(img, MAX, quality) {
+    var w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, MAX / Math.max(w, h));
     var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    var blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.85); });
+    var ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    var blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', quality); });
     return bufToB64(await blob.arrayBuffer());
   }
+  // Full-size photo (1800px) for the lightbox, plus a small thumbnail (800px) for the gallery grids
+  async function resizeToJpegB64(file) {
+    var img = await loadImage(file);
+    return { full: await jpegAt(img, 1800, 0.82), thumb: await jpegAt(img, 800, 0.72) };
+  }
+  // assets/gallery/x/y.jpg -> assets/thumbs/gallery/x/y.jpg (same rule as gallery-loader.js)
+  function thumbPath(src) { return 'assets/thumbs/' + src.slice(7); }
 
   // ---------- upload ----------
   $('uploadBtn').onclick = async function () {
@@ -283,10 +291,12 @@
     try {
       for (var i = 0; i < chosen.length; i++) {
         msg('uploadMsg', 'Uploading ' + (i + 1) + ' of ' + chosen.length + '…');
-        var b64 = await resizeToJpegB64(chosen[i]);
+        var imgs = await resizeToJpegB64(chosen[i]);
         var name = new Date().toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 7) + '.jpg';
         var path = 'assets/gallery/' + cat + '/' + name;
-        await putFile(path, b64, 'Add ' + cat + ' gallery photo');
+        await putFile(path, imgs.full, 'Add ' + cat + ' gallery photo');
+        // The thumbnail is a nice-to-have: if it fails, the site falls back to the full photo
+        try { await putFile(thumbPath(path), imgs.thumb, 'Add ' + cat + ' gallery thumbnail'); } catch (e) {}
         added.push({ src: path, caption: caption, added: new Date().toISOString() });
       }
       msg('uploadMsg', 'Updating the gallery…');
@@ -414,6 +424,12 @@
       if (!isCover) {
         var f = await getFile(src);
         if (f) await gh(src, { method: 'DELETE', body: { message: 'Delete gallery photo', sha: f.sha, branch: BRANCH } });
+        if (/^assets\/(gallery|images)\//.test(src)) {
+          try {
+            var t = await getFile(thumbPath(src));
+            if (t) await gh(thumbPath(src), { method: 'DELETE', body: { message: 'Delete gallery thumbnail', sha: t.sha, branch: BRANCH } });
+          } catch (e) {}
+        }
       }
       closeSheet();
       msg('manageMsg', 'Removed. The website updates in about a minute.', 'ok');
